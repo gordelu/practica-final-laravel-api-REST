@@ -22,4 +22,19 @@ class Course extends Model
             'end_date'   => 'date',
         ];
     }
+
+    // N:1 → academia que imparte el curso
+    // (el propietario del curso es el de su academia: $course->academy->user_id)
+    public function academy()
+    {
+        return $this->belongsTo(Academy::class);
+    }
+
+    // N:N → estudiantes matriculados (tabla pivote course_student)
+    public function students()
+    {
+        return $this->belongsToMany(Student::class)
+                    ->withPivot('enrolled_at')   // columna extra de la pivote
+                    ->withTimestamps();          // rellena created_at/updated_at de la pivote
+    }
 }

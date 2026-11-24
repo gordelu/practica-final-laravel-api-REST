@@ -29,4 +29,10 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // 1:N → academias de las que es propietario
+    public function academies()
+    {
+        return $this->hasMany(Academy::class);   // busca academies.user_id
+    }
 }

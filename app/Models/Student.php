@@ -19,4 +19,12 @@ class Student extends Model
             'date_of_birth' => 'date',
         ];
     }
+
+    // N:N → cursos en los que está matriculado (tabla pivote course_student)
+    public function courses()
+    {
+        return $this->belongsToMany(Course::class)
+                    ->withPivot('enrolled_at')
+                    ->withTimestamps();
+    }
 }

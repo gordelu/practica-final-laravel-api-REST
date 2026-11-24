@@ -12,4 +12,16 @@ class Academy extends Model
 
     // user_id NO: el propietario lo pone el servidor (el dueño del token), nunca el JSON del cliente
     protected $fillable = ['name', 'description', 'address', 'phone', 'email'];
+
+    // N:1 → propietario de la academia
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    // 1:N → cursos que imparte la academia
+    public function courses()
+    {
+        return $this->hasMany(Course::class);   // busca courses.academy_id
+    }
 }
