@@ -41,6 +41,11 @@ class AcademyController extends Controller
     {
         $academy = Academy::findOrFail($id);
 
+        if ($academy->user_id !== Auth::id()) 
+        {
+            abort(403, 'No eres el propietario de esta academia.');
+        }
+
         $data = $this->validateAcademy($request);
         $academy->update($data);
 
@@ -52,6 +57,11 @@ class AcademyController extends Controller
     public function destroy(string $id)
     {
         $academy = Academy::findOrFail($id);
+
+        if ($academy->user_id !== Auth::id()) 
+        {
+            abort(403, 'No eres el propietario de esta academia.');
+        }
 
         $academy->delete();
         

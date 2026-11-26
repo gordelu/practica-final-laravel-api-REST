@@ -50,6 +50,11 @@ class CourseController extends Controller
     {
         $course = Course::findOrFail($id);
 
+        if ($course->academy->user_id !== Auth::id()) 
+        {
+            abort(403, 'No eres el propietario de este curso.');
+        }
+
         $data = $this->validateCourse($request);
 
         $course->update($data);
@@ -63,6 +68,11 @@ class CourseController extends Controller
     public function destroy(string $id)
     {
         $course = Course::findOrFail($id);
+
+        if ($course->academy->user_id !== Auth::id()) 
+        {
+            abort(403, 'No eres el propietario de este curso.');
+        }
 
         $course->delete();
 
