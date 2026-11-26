@@ -18,7 +18,11 @@ class StudentFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name'          => fake()->firstName(),
+            'surname'       => fake()->lastName(),
+            'email'         => fake()->unique()->safeEmail(),   // unique(): la columna email es única
+            'phone'         => fake()->numerify('6########'),
+            'date_of_birth' => fake()->date('Y-m-d', '-18 years'),   // mayor de edad
         ];
     }
 }
