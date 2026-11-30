@@ -40,7 +40,7 @@ class StudentController extends Controller
     {
         $student = Student::findOrFail($id);
 
-        $data = $this->validateStudent($request);
+        $data = $this->validateStudent($request, $id);
 
         $student->update($data);
 

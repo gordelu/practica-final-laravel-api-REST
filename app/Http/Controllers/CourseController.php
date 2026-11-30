@@ -48,14 +48,21 @@ class CourseController extends Controller
     // PATCH/PUT /api/courses/{id}
     public function update(Request $request, string $id)
     {
+        $data = $this->validateCourse($request);
+
         $course = Course::findOrFail($id);
+
+        $newAcademy = Academy::findOrFail($data['academy_id']);
+
+        if ($newAcademy->user_id !== Auth::id()) 
+            {
+            abort(403, 'No puedes mover el curso a una academia que no es tuya.');
+            }
 
         if ($course->academy->user_id !== Auth::id()) 
         {
             abort(403, 'No eres el propietario de este curso.');
         }
-
-        $data = $this->validateCourse($request);
 
         $course->update($data);
 
