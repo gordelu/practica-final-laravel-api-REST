@@ -84,6 +84,14 @@ class CourseController extends Controller
         return response()->noContent();
     }
 
+    // GET /api/course/{course}/students
+    public function students(string $id)
+    {
+        $course = Course::findOrFail($id);
+
+        return response()->json($course->students);
+    }
+
     // Reglas comunes de store y update.
     // Si fallan → 422 con los errores en JSON (automático). Si pasan → array con los campos validados.
     private function validateCourse(Request $request): array

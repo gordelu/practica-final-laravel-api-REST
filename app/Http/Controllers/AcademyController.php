@@ -68,6 +68,14 @@ class AcademyController extends Controller
         return response()->noContent();
     }
 
+    // GET /api/academy/{academy}/courses (pública)
+    public function courses(string $id)
+    {
+        $academy = Academy::findOrFail($id);
+
+        return response()->json($academy->courses);
+    }
+
     // Reglas comunes de store y update.
     // Si fallan → 422 con los errores en JSON (automático). Si pasan → array con los campos validados.
     // user_id NO se valida: lo pone el servidor con Auth::id().
